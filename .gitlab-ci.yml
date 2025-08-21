@@ -6,3 +6,4 @@ deploy:
     - local-runner
   script:
     - echo "Deploying site to Nginx..."
+    - cp -r ./* /usr/local/src/tg-bot-invite
