@@ -1,0 +1,8 @@
+stages:
+  - deploy
+deploy:
+  stage: deploy
+  tags:
+    - local-runner
+  script:
+    - echo "Deploying site to Nginx..."
