@@ -1,11 +1,9 @@
 stages:
   - build
-
 build:
-  image: alpine:latest
-  before_script:
-    - apk add --no-cache git ca-certificates
-    - git config --global credential.helper 'store --file=.git-credentials'
-    - echo "https://${DEPLOY_USER}:${DEPLOY_TOKEN}@gitlab.andrey-nogotkov.ru" > ~/.git-credentials
+  stage: build
+  tags:
+    - tag-bot
   script:
-    - git clone https://gitlab.andrey-nogotkov.ru/sites/tg-bot-message-invite.git
+    # - docker login gitlab-registry.andrey-nogotkov.ru:5050
+    - ls -a
