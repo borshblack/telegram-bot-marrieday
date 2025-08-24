@@ -19,5 +19,6 @@ build:
     - echo "$CI_REGISTRY_USER"
     - echo "$CI_REGISTRY_PASSWORD"
     - echo "$CI_JOB_TOKEN"
+    - echo "$CI_JOB_TOKEN" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
     # - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
     # - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
