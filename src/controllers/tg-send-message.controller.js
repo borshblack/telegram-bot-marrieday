@@ -30,15 +30,12 @@ const postTgSendMessageController = (bot, chatIds) => async (req, res) => {
     path.resolve(__dirname, "../../public", "images/background-message.jpg")
   );
   try {
+    console.log("chatIds = ", chatIds);
     chatIds.forEach((chatId) => {
       bot.sendPhoto(
         chatId,
         fs.createReadStream(
-          path.resolve(
-            __dirname,
-            "../../public",
-            "images/background-message.jpg"
-          )
+          path.resolve(__dirname, "../../public", "images/image.png")
         ),
         {
           parse_mode: "HTML",

@@ -1,5 +1,12 @@
 stages:
+  - build
   - deploy
+build:
+  stage: build
+  tags:
+    - local-runner
+  script:
+    - docker login gitlab-registry.andrey-nogotkov.ru:5050
 deploy:
   stage: deploy
   tags:
