@@ -1,7 +1,7 @@
 stages:
-  - fetch
+  - build
 
-fetch:
+build:
   image: alpine:latest
   before_script:
     - apk add --no-cache git ca-certificates
