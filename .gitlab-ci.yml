@@ -4,13 +4,13 @@ stages:
 build:
   stage: build
   tags:
-    - local-runner
+    - tag-bot
   script:
     - docker login gitlab-registry.andrey-nogotkov.ru:5050
 deploy:
   stage: deploy
   tags:
-    - local-runner
+    - tag-bot
   script:
     - echo "Deploying site to Nginx..."
     - cp -r ./* /usr/local/src/tg-bot-invite
