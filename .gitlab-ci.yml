@@ -5,5 +5,4 @@ build:
   tags:
     - tag-bot
   script:
-    # - docker login gitlab-registry.andrey-nogotkov.ru:5050
-    - ls -a
+    - docker login gitlab-registry.andrey-nogotkov.ru:5050
