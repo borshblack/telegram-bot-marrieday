@@ -15,11 +15,7 @@ build:
     - tag-bot
   before_script:
     - docker info
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" "$CI_REGISTRY" --password-stdin
   script:
-    # собираем образ с локальным именем
-    - docker build -t "$CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA" .
-    # промаркируем его под registry (используем CI_REGISTRY_IMAGE или явный адрес)
-    - docker tag "$CI_PROJECT_NAME:$CI_COMMIT_SHORT_SHA" "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-    # пушим именно тот тег, который у нас есть
-    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    # - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
