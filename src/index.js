@@ -20,7 +20,15 @@ async function main() {
   bot.on("message", async (msg) => {
     const chatId = String(msg.chat.id);
     try {
-      await cacheService.sAdd("chatIds", chatId); // безопасно и быстро
+      await cacheService.watch("chatIds");
+      const raw = await cacheService.get("chatIds");
+      const arr = raw ? JSON.parse(raw) : [];
+      if (!arr.includes(chatId)) {
+        arr.push(chatId);
+        const multi = cacheService.multi();
+        multi.set("chatIds", JSON.stringify(arr));
+      }
+
       console.log("Added chatId:", chatId);
     } catch (err) {
       console.error("Ошибка при добавлении chatId в Redis:", err);
