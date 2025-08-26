@@ -2,11 +2,11 @@ const { createClient } = require("redis");
 const { TELEGRAM_API_TOKEN, REDIS_USER_PASSWORD, PORT } = process.env;
 
 console.log(REDIS_USER_PASSWORD);
-// const cacheService = createClient({
-//   url: `redis://root:@awesome.redis.server:6380`,
-// })
-//   .on("error", (err) => console.log("Redis Client Error", err))
-//   .connect();
+const cacheService = await createClient({
+  url: `redis://root:${REDIS_USER_PASSWORD}@redis:6380`,
+})
+  .on("error", (err) => console.log("Redis Client Error", err))
+  .connect();
 
 // Express
 const express = require("express");
@@ -27,7 +27,11 @@ const chatIds = [];
 
 bot.on("message", (msg) => {
   const chatId = msg.chat.id;
-  console.log(chatId, chatIds);
+  cacheService.set("chatsIds", [
+    ...(cacheService.get("chatsId") ?? []),
+    chatId,
+  ]);
+  console.log("chatIds from redis = ", cacheService.get("chatsId"));
   if (!chatIds.includes(chatId)) {
     chatIds.push(chatId);
   }
