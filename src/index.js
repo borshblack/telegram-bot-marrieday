@@ -35,7 +35,10 @@ bot.on("message", (msg) => {
         }))
       )
       .then(({ cacheService, chatIds: cachedChatIds }) => {
-        console.log(cachedChatIds, [...(cachedChatIds ?? []), responseChatId]);
+        console.log(cacheService, cachedChatIds, [
+          ...(cachedChatIds ?? []),
+          responseChatId,
+        ]);
         cacheService.set(
           "chatIds",
           JSON.stringify([...(cachedChatIds ?? []), responseChatId])
