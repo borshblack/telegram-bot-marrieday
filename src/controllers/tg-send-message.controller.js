@@ -13,7 +13,8 @@ const buildMessage = ({
   lines.push(`<b><u>Кажеться у нас тут новый гость!!!</u></b>\n\n`);
   if (fio) lines.push(`<b>ФИО</b>: ${fio}`);
   if (socialLink) lines.push(`<a href="${socialLink}">Ссылка на соц.сеть</a>`);
-  if (phone) lines.push(`<b>Телефон</b>: ${phone}`);
+  if (phone)
+    lines.push(`<b>Телефон</b>: <a href="phone:${phone}">${phone}</a>`);
   if (allergies) lines.push(`<b>Аллергии</b>: ${allergies}`);
   if (requiresAlhcohol)
     lines.push(`<b>Нужен ли алкоголь</b>: ${requiresAlhcohol}`);
