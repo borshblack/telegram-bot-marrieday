@@ -3,6 +3,9 @@ const { createClient } = require("redis");
 const express = require("express");
 const TelegramBot = require("node-telegram-bot-api");
 const { TELEGRAM_API_TOKEN, REDIS_USER_PASSWORD, PORT = 3001 } = process.env;
+const {
+  postTgSendMessageController,
+} = require("./controllers/tg-send-message.controller");
 
 async function main() {
   const redisUrl = REDIS_USER_PASSWORD
@@ -33,16 +36,8 @@ async function main() {
 
   app.post("/tg-send-message", async (req, res) => {
     try {
-      const text = req.body.text || "Hello";
       const members = await cacheService.sMembers("chatIds"); // массив строк
-      for (const id of members) {
-        try {
-          await bot.sendMessage(Number(id), text);
-        } catch (err) {
-          console.warn(`Не удалось отправить сообщение ${id}:`, err.message);
-        }
-      }
-      res.json({ ok: true, sent: members.length });
+      postTgSendMessageController(bot, members)(req, res);
     } catch (err) {
       console.error(err);
       res.status(500).json({ ok: false, error: err.message });
