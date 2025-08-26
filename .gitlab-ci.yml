@@ -1,6 +1,9 @@
 stages:
   - build
 
+variables:
+  CI_IMAGE: "@nogatech/$CI_PROJECT_NAME"
+
 build:
   stage: build
   image: docker:24
@@ -10,8 +13,5 @@ build:
     - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin gitlab-registry.andrey-nogotkov.ru
   script:
     # Build and push to Gitlab Docker Registry
-    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
-    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
-    # Connect to VPS by SSH
-    - docker-compose -v
-    - docker ps -a
+    - docker build -t "$CI_IMAGE:latest" .
+    - docker push "$CI_IMAGE:latest"
