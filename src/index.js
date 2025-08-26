@@ -13,22 +13,13 @@ async function main() {
   cacheService.on("error", (err) => console.error("Redis Client Error", err));
   await cacheService.connect();
 
-  // бот создаём после успешного подключения к Redis
   const bot = new TelegramBot(TELEGRAM_API_TOKEN, { polling: true });
 
   // при получении сообщения добавляем chatId в SET (атомарно, без дублей)
   bot.on("message", async (msg) => {
     const chatId = String(msg.chat.id);
     try {
-      await cacheService.watch("chatIds");
-      const raw = await cacheService.get("chatIds");
-      const arr = raw ? JSON.parse(raw) : [];
-      if (!arr.includes(chatId)) {
-        arr.push(chatId);
-        const multi = cacheService.multi();
-        multi.set("chatIds", JSON.stringify(arr));
-      }
-
+      await cacheService.sAdd("chatIds", chatId); // <-- вот ключевое: SADD
       console.log("Added chatId:", chatId);
     } catch (err) {
       console.error("Ошибка при добавлении chatId в Redis:", err);
@@ -40,7 +31,6 @@ async function main() {
   app.use(express.json({ limit: "1mb" }));
   app.use(express.urlencoded({ extended: true }));
 
-  // пример endpoint отправки сообщения всем chatId из SET
   app.post("/tg-send-message", async (req, res) => {
     try {
       const text = req.body.text || "Hello";
