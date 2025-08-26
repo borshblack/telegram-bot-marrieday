@@ -21,22 +21,26 @@ app.use(express.urlencoded({ extended: true }));
 const chatIds = [];
 
 bot.on("message", (msg) => {
-  const chatId = msg.chat.id;
-  createClient({
-    url: `redis://:${REDIS_USER_PASSWORD}@redis:6379`,
-  })
-    .on("error", (err) => console.log("Redis Client Error", err))
-    .connect()
-    .then((cacheService) => {
-      cacheService.set("chatsIds", [
-        ...(cacheService.get("chatsId") ?? []),
-        chatId,
-      ]);
-      console.log("chatIds from redis = ", cacheService.get("chatsId"));
-      if (!chatIds.includes(chatId)) {
-        chatIds.push(chatId);
-      }
-    });
+  const responseChatId = msg.chat.id;
+  try {
+    createClient({
+      url: `redis://:${REDIS_USER_PASSWORD}@redis:6379`,
+    })
+      .on("error", (err) => console.log("Redis Client Error", err))
+      .connect()
+      .then((cacheService) =>
+        cacheService.get("chatIds").then((cachedChatIds) => ({
+          cacheService,
+          cachedChatIds: JSON.parse(cachedChatIds),
+        }))
+      )
+      .then(({ cacheService, chatIds: cachedChatIds }) => {
+        console.log(cachedChatIds, [...(cachedChatIds ?? []), responseChatId]);
+        cacheService.set("chatIds", [...(cachedChatIds ?? []), responseChatId]);
+      });
+  } catch (e) {
+    console.log(`Error = `, e);
+  }
 });
 
 app.post("/tg-send-message", postTgSendMessageController(bot, chatIds));
