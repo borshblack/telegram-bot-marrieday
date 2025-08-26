@@ -10,7 +10,7 @@ build:
     - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin gitlab-registry.andrey-nogotkov.ru
   script:
     # Stop exists container
-    - docker rm tg-bot-invite-messages
+    - docker rm -f tg-bot-invite-messages
     # Build and push to Gitlab Docker Registry
     - docker build -t "$CI_REGISTRY_IMAGE:latest" .
     - docker push "$CI_REGISTRY_IMAGE:latest"
