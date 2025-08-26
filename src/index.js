@@ -23,7 +23,7 @@ const chatIds = [];
 bot.on("message", (msg) => {
   const chatId = msg.chat.id;
   createClient({
-    url: `redis://:${REDIS_USER_PASSWORD}@redis:6380`,
+    url: `redis://:${REDIS_USER_PASSWORD}@redis:6379`,
   })
     .on("error", (err) => console.log("Redis Client Error", err))
     .connect()
