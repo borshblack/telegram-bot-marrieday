@@ -13,5 +13,5 @@ build:
     - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin gitlab-registry.andrey-nogotkov.ru
   script:
     # Build and push to Gitlab Docker Registry
-    - docker build -t "$CI_IMAGE:latest" .
-    - docker push "$CI_IMAGE:latest"
+    - docker build -t "$CI_IMAGE" .
+    - docker push "$CI_IMAGE"
