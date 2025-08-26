@@ -7,7 +7,7 @@ build:
   tags:
     - tag-bot
   before_script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin gitlab-registry.andrey-nogotkov.ru
+    - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin https://gitlab-registry.andrey-nogotkov.ru
   script:
     - echo "$CI_REGISTRY"
     - echo "$CI_REGISTRY_IMAGE"
