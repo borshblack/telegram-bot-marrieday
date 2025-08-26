@@ -1,15 +1,21 @@
-const path = require("path");
-// const redis = require("redis");
+const { createClient } = require("redis");
+const { TELEGRAM_API_TOKEN, REDIS_USER_PASSWORD, PORT } = process.env;
+
+console.log(REDIS_USER_PASSWORD);
+// const cacheService = createClient({
+//   url: `redis://root:@awesome.redis.server:6380`,
+// })
+//   .on("error", (err) => console.log("Redis Client Error", err))
+//   .connect();
+
 // Express
 const express = require("express");
-// require("dotenv").config({ path: path.resolve(__dirname, "../configs/.env") });
 
 // Controllers
 const {
   postTgSendMessageController,
 } = require("./controllers/tg-send-message.controller");
 
-const { TELEGRAM_API_TOKEN, PORT } = process.env;
 const TelegramBot = require("node-telegram-bot-api");
 const bot = new TelegramBot(TELEGRAM_API_TOKEN, { polling: true });
 
