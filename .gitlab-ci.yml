@@ -14,7 +14,7 @@ build:
     # Build and push to Gitlab Docker Registry
     - docker build -t "$CI_REGISTRY_IMAGE:latest" .
     - docker push "$CI_REGISTRY_IMAGE:latest"
-    - docker run -d --name tg-bot-invite-messages -e TELEGRAM_API_TOKEN=$TELEGRAM_API_TOKEN -e PORT=3001 $CI_REGISTRY_IMAGE:latest
+    - docker run -d --name tg-bot-invite-messages -e TELEGRAM_API_TOKEN=$TELEGRAM_API_TOKEN -e PORT=3001 $CI_REGISTRY_IMAGE:latest --network gitlab-net
 
   only:
     - master
