@@ -7,7 +7,7 @@ build:
   tags:
     - tag-bot
   before_script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin http://gitlab-registry.andrey-nogotkov.ru
+    - echo "$CI_REGISTRY_PASSWORD" | docker login --username "$CI_REGISTRY_USER" --password-stdin gitlab-registry.andrey-nogotkov.ru
   script:
     - echo "$CI_REGISTRY"
     - echo "$CI_REGISTRY_IMAGE"
@@ -15,5 +15,5 @@ build:
     - echo "$CI_REGISTRY_PASSWORD"
     - echo "$CI_JOB_TOKEN"
     - ls -a
-    # - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
-    # - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .
+    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA"
