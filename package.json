@@ -15,6 +15,7 @@
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
     "node-telegram-bot-api": "^0.66.0",
+    "redis": "^5.8.2",
     "zustand": "^5.0.8"
   }
 }
