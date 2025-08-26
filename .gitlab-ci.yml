@@ -14,13 +14,7 @@ build:
     # Build and push to Gitlab Docker Registry
     - docker build -t "$CI_REGISTRY_IMAGE:latest" .
     - docker push "$CI_REGISTRY_IMAGE:latest"
-    - docker run -d \
-      --name tg-bot-invite-messages \
-      -e TELEGRAM_API_TOKEN=$TELEGRAM_API_TOKEN \
-      -e REDIS_USER_PASSWORD=$REDIS_USER_PASSWORD \
-      -e PORT=3001 \
-      --network src_gitlab-net \
-      -p 3001:3001 $CI_REGISTRY_IMAGE:latest
+    - docker run -d --name tg-bot-invite-messages -e TELEGRAM_API_TOKEN=$TELEGRAM_API_TOKEN -e REDIS_USER_PASSWORD=$REDIS_USER_PASSWORD -e PORT=3001 --network src_gitlab-net -p 3001:3001 $CI_REGISTRY_IMAGE:latest
 
   only:
     - master
