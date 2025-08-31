@@ -25,7 +25,7 @@ const buildMessage = ({
 };
 
 const postTgSendMessageController = (bot, chatIds) => async (req, res) => {
-  const message = buildMessage(req.body);
+  const message = buildMessage(JSON.parse(req.body));
   console.log(
     __dirname,
     path.resolve(__dirname, "../../public", "images/background-message.jpg")
