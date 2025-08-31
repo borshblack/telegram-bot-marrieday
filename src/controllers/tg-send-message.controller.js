@@ -25,7 +25,8 @@ const buildMessage = ({
 };
 
 const postTgSendMessageController = (bot, chatIds) => async (req, res) => {
-  const message = buildMessage(JSON.parse(req.body));
+  console.log(req.body);
+  const message = buildMessage(req.body);
   console.log(
     __dirname,
     path.resolve(__dirname, "../../public", "images/background-message.jpg")
@@ -45,7 +46,7 @@ const postTgSendMessageController = (bot, chatIds) => async (req, res) => {
       );
     });
   } catch {
-    console.log(e);
+    console.log(e, req.body);
   }
   res.send("ok");
 };
