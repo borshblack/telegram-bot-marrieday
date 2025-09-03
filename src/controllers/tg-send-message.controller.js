@@ -38,7 +38,7 @@ const postTgSendMessageController = (bot, chatIds) => async (req, res) => {
       bot.sendPhoto(
         chatId,
         fs.createReadStream(
-          path.resolve(__dirname, "../../public", "images/image.png")
+          path.resolve(__dirname, "../../public", "images/guest.webp")
         ),
         {
           parse_mode: "HTML",
