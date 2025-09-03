@@ -12,7 +12,14 @@ const buildMessage = ({
   const lines = [];
   lines.push(`<b><u>Кажеться у нас тут новый гость!!!</u></b>\n\n`);
   if (fio) lines.push(`<b>ФИО</b>: ${fio}`);
-  if (socialLink) lines.push(`<a href="${socialLink}">Ссылка на соц.сеть</a>`);
+  if (socialLink)
+    lines.push(
+      `<b>Ссылка на соц.сеть</b>: ${
+        socialLink
+          ? `<a href="${socialLink}"}>${socialLink}</a>`
+          : "гость не указал"
+      }`
+    );
   if (phone)
     lines.push(`<b>Телефон</b>: <a href="phone:${phone}">${phone}</a>`);
   if (allergies) lines.push(`<b>Аллергии</b>: ${allergies}`);
@@ -29,7 +36,7 @@ const postTgSendMessageController = (bot, chatIds) => async (req, res) => {
   const message = buildMessage(req.body);
   console.log(
     __dirname,
-    path.resolve(__dirname, "../../public", "images/background-message.jpg")
+    path.resolve(__dirname, "../../public", "images/guest.webp")
   );
   try {
     console.log("chatIds = ", chatIds);
