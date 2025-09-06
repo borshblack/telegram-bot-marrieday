@@ -10,7 +10,7 @@ const buildMessage = ({
   isCome,
 }) => {
   const lines = [];
-  lines.push(`<b><u>Кажеться у нас тут новый гость!!!</u></b>\n\n`);
+  lines.push(`<b><u>Кажется у нас тут новый гость!!!</u></b>\n\n`);
   if (fio) lines.push(`<b>ФИО</b>: ${fio}`);
   if (socialLink)
     lines.push(`<b>Ссылка на соц.сеть</b>: ${socialLink || "гость не указал"}`);
